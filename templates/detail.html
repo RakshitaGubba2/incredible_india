@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <img src="{{ url_for('static', filename=destination[4]) }}" width="1200" height="400" class="card-img-top" alt="{{ destination[1] }}">
+    <!--<img src="{{ destination[4] }}" class="card-img-top" alt="{{ destination[1] }}">-->
+    <div class="card-body">
+        <h2>{{ destination[1] }}</h2>
+        <h5>Location: {{ destination[2] }}</h5>
+        <p>{{ destination[3] }}</p>
+        <p><strong>Best Time to Visit:</strong> {{ destination[5] }}</p>
+        <p><strong>Entry Price:</strong> ₹{{ destination[6] }}</p>
+        <a href="{{ url_for('destinations') }}" class="btn btn-secondary">Back</a>
+        <a href="{{ url_for('add_review') }}" class="btn btn-primary" >Add a Review</a>
+    </div>
+</div>
+{% endblock %}

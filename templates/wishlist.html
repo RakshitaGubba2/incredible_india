@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Your Wishlist</h2>
+<div class="row">
+    {% for dest in wishlist_destinations %}
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <img src="{{ url_for('static', filename=dest[4]) }}" width="350" height="300" class="card-img-top" alt="{{ dest[1] }}">
+            <div class="card-body">
+                <h5 class="card-title">{{ dest[1] }}</h5>
+                <p class="card-text">{{ dest[3][:100] }}...</p>
+                <a href="{{ url_for('destination_detail', id=dest[0]) }}" class="btn btn-primary">Details</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

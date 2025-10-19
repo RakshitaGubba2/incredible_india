@@ -1,0 +1,98 @@
+
+<body>
+<div class="container">
+    <h1><span><b>Main Page</b></span></h1>
+<div class="tasks">
+    <div class=task>
+<p>TASK-1</p>
+<a href="task1">Go to Task 1</a>
+</div>
+<div class="task">
+<p>TASK-2</p>
+<a href="task2">Go to Task 2</a>
+</div>
+<div class="task">
+<p>TASK-3</p>
+<a href="task3">Go to Task 3</a>
+</div>
+</div>
+</div>
+
+
+<form action="viewlogs">
+    To viewlogs enter pin:<input type=password name=pin>
+    <input type=submit>
+</form>
+
+</body>
+
+
+<style>
+ /* Reset and base styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-image:url('/static/bg1.webp');
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align:center;
+}
+
+.container {
+    background-color:FFFFFF;
+    padding: 2rem 10rem;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+h1 {
+    font-family:"Poetsen One","quicksand","consolas";
+    font-size:35px;
+    font-weight:400;
+
+    background-color:none;
+    margin-bottom: 2rem;
+    color: #3f72af;
+}
+
+.tasks {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.task p {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 0.3rem;
+    color: #112d4e;
+}
+
+.task a {
+    text-decoration: none;
+    color: white;
+    background-color:skyblue;
+    padding: 0.5rem 1.2rem;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+    display: inline-block;
+}
+
+.task a:hover {
+    background-color:#4169E1  ;
+}
+
+
+</style>
+
+
+

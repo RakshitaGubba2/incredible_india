@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>All Reviews</h2>
+<a href="{{ url_for('add_review') }}" class="btn btn-success mb-3">Add Review</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Destination</th>
+            <th>Review</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        {% for review in reviews %}
+        <tr>
+            <td>{{ review[1] }}</td>
+            <td>{{ review[2] }}</td>
+            <td>{{ review[3] }}</td>
+
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

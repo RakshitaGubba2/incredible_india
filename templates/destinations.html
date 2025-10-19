@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<h2>Destinations</h2>
+<form method="POST" class="form-inline mb-3">
+    <input class="form-control mr-2" type="text" name="search" placeholder="Search..." value="{{ search_query or '' }}">
+    <button class="btn btn-primary" type="submit">Search</button>
+</form>
+<div class="row">
+    {% for dest in destinations %}
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <img src="{{ url_for('static', filename=dest[4]) }}" width="300" height="200" class="card-img-top" alt="{{ dest[1] }}">
+
+
+
+
+            <!--<img src="{{ dest[4] }}" class="card-img-top" alt="{{ dest[1] }}">-->
+            <div class="card-body">
+                <h5 class="card-title">{{ dest[1] }}</h5>
+                <p class="card-text">{{ dest[3][:100] }}...</p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <a href="{{ url_for('destination_detail', id=dest[0]) }}" class="btn btn-primary">Details</a>
+
+                    <form action="{{ url_for('toggle_wishlist', destination_id=dest[0]) }}" method="post" style="display:inline;" class="wishlist-form">
+                    <input type="hidden" name="scrollY" class="scroll-position-input">
+
+
+                    <button type="submit" class="btn btn-link wishlist-btn">
+                    <i class="fa{% if dest[0] in wishlist_items %}-solid text-danger{% else %}-regular{% endif %} fa-heart"></i>
+                    </button>
+                    </form>
+
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

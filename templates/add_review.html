@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Add a Review</h2>
+<form method="post">
+    <div class="form-group">
+        <label>Username:</label>
+        <input class="form-control" type="text" name="username" required><br>
+    </div>
+
+    <div class="form-group">
+        <label>Destination:</label>
+        <input class="form-control" type="text" name="destination_name" required><br>
+    </div>
+
+    <div class="form-group">
+        <label>Review:</label>
+        <textarea class="form-control" name="review_text" required></textarea><br>
+    </div>
+
+    <button class="btn btn-primary" type="submit">Submit Review</button>
+</form>
+{% endblock %}

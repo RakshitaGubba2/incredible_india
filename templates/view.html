@@ -1,0 +1,64 @@
+<body>
+    <h1>List of Applicants</h1>
+    <table border=1>
+        <tr>
+            <th>id</th>
+            <th>Name</th>
+            <th>Phno</th>
+            <th>Gender</th>
+            <th>Position</th>
+        </tr>
+        {%for row in rows%}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+            <td>{{ row[4] }}</td>
+        </tr>
+        {%endfor%}
+    </table>
+</body>
+<style>
+    body{
+        margin:2em;
+    }
+    h1{
+
+        font-family:sans-serif;
+    }
+    table{
+        margin:2em;
+        border-collapse:collapse;
+    }
+    th{
+        padding-right:3em;
+    }
+    tr:nth-child(even){
+        background-color:lightblue;
+    }
+    td{
+        padding:.5em;
+    }
+</style>
+INSERT INTO destinations (name, location, description, image_url, best_time_to_visit, entry_price)
+VALUES
+('Gateway of India', 'Maharashtra', 'Colonial-era arch-monument and popular tourist attraction in Mumbai.', 'gateway_of_india.jpeg', 'October to March', 'Free'),
+('Manali', 'Himachal Pradesh', 'Snow-capped mountains and adventure sports in the Himalayas.', 'manali.jpeg', 'October to February', 'Free'),
+('Cooch Behar', 'West Bengal', 'Known for its royal palace and cultural heritage.', 'cooch_behar.jpg', 'November to February', '₹20'),
+('Ayodhya', 'Uttar Pradesh', 'Sacred city associated with the birthplace of Lord Rama.', 'ayodhya.jpeg', 'October to March', 'Free'),
+('Jog Falls', 'Karnataka', 'One of the highest plunge waterfalls in India.', 'jog_falls.jpg', 'August to December', '₹20'),
+('Red Fort', 'Delhi', 'Historic fort and symbol of India’s independence.', 'red_fort.jpeg', 'October to March', '₹35 for Indians, ₹500 for foreigners'),
+('Qutub Minar', 'Delhi', 'Tallest brick minaret in the world, a UNESCO World Heritage Site.', 'qutub_minar.jpg', 'October to March', '₹30 for Indians, ₹500 for foreigners'),
+('Chikmagalur', 'Karnataka', 'Famous for coffee plantations and scenic Western Ghats.', 'chikmagalur.jpeg', 'September to March', 'Free'),
+('India Gate', 'Delhi', 'War memorial and iconic landmark in New Delhi.', 'india_gate.jpg', 'October to March', 'Free'),
+('Kozhikode', 'Kerala', 'Historic coastal city known for spice trade, beaches, and culture.', 'kozhikode.jpeg', 'October to February', 'Free'),
+('Arunachalam', 'Tamil Nadu', 'Pilgrimage town known for the Arunachaleswarar Temple and sacred hill.', 'arunachalam.jpg', 'November to February', 'Free'),
+('Statue of Equality', 'Telangana', 'Second tallest sitting statue in the world, dedicated to Ramanujacharya.', 'statue_of_equality.jpg', 'November to February', '₹150'),
+('Pondicherry', 'Puducherry', 'French colonial town with serene beaches and vibrant culture.', 'pondicherry.jpg', 'October to March', 'Free'),
+('Shimla', 'Himachal Pradesh', 'Former summer capital of British India, known for colonial architecture.', 'shimla.jpeg', 'March to June', 'Free'),
+('Vaishno Devi Temple', 'Jammu and Kashmir', 'Hindu pilgrimage site in the Trikuta Mountains.', 'vaishno_devi_temple.jpg', 'March to October', 'Free (Helicopter charges extra)'),
+('Wayanad', 'Kerala', 'Lush green district in the Western Ghats known for waterfalls, caves, and wildlife.', 'wayanad.jpg', 'October to May', 'Free'),
+('Haridwar', 'Uttarakhand', 'Spiritual city on the banks of the Ganges, famous for Ganga Aarti and temples.', 'haridwar.jpg', 'October to February', 'Free'),
+('Kodaikanal', 'Tamil Nadu', 'Scenic hill station with lakes, waterfalls, and pine forests.', 'kodaikanal.jpg', 'April to June, September to October', 'Free'),
+('Nubra Valley', 'Ladakh', 'Cold desert valley with sand dunes, monasteries, and double-humped camels.', 'nubra_valley.jpeg', 'June to September', 'Free');

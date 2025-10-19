@@ -1,0 +1,98 @@
+<link rel="stylesheet" href="{{ url_for('static',filename='bg6.jpg') }}">
+
+<body>{% extends "base.html" %}
+
+
+{% block content %}
+<div class="bg">
+<h1>Welcome to Incredible India!</h1><br>
+
+<div class="intro-section">
+    <h2 style="color:blue;" class="tagline">Explore. Share. Discover.</h2>
+    <p class="intro-text">
+        Get ready to uncover the <strong>breathtaking beauty</strong>, <strong>vibrant culture</strong>, and
+        <strong>timeless charm</strong> of India — one destination at a time. 🌍✨<br><br>
+        At <strong>Incredible India</strong>, we bring together the most iconic and inspiring places across the country —
+        from majestic forts and serene hill stations to sacred temples and exotic beaches.
+    </p>
+
+    <div class="features">
+        <p>But we don’t stop there —</p>
+        <ul>
+            <li>👉 Add your own favorite destinations</li>
+            <li>👉 Share your travel reviews</li>
+            <li>👉 Create a personalized wishlist of must-visit spots</li>
+        </ul>
+    </div>
+
+    <p class="intro-text">
+        Whether you're planning your next trip or simply dreaming of one, this is your space to
+        <strong>explore</strong>, <strong>share</strong>, and <strong>discover</strong> the true essence of India.
+    </p>
+</div>
+<a class="btn btn-primary" href="{{ url_for('destinations') }}">Explore Destinations</a>
+</div>
+
+
+{% endblock %}
+</body>
+
+<style>
+
+.bg{
+  background-image: url('/static/bg6.jpg');
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: 100% 100%;
+  background-position: center;
+}
+
+
+
+  .intro-section {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 30px;
+    background: #fdfdfd;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    font-family: 'Segoe UI', sans-serif;
+    color: #333;
+}
+
+.tagline {
+    text-align: center;
+    font-size: 2.5rem;
+    color: blue;
+    margin-bottom: 20px;
+}
+
+.intro-text {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+.features ul {
+    list-style: none;
+    padding-left: 10px;
+    font-size: 1.05rem;
+}
+
+.features li {
+    margin: 8px 0;
+}
+
+@media screen and (max-width: 768px) {
+    .intro-section {
+        padding: 20px;
+        margin: 20px;
+    }
+
+    .tagline {
+        font-size: 2rem;
+    }
+}
+
+}
+</style>

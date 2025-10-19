@@ -1,0 +1,195 @@
+ <link href="https://fonts.googleapis.com/css2?family=Tagesschrift&display=swap" rel="stylesheet">
+ <script src="https://kit.fontawesome.com/62596810a5.js" crossorigin="anonymous"></script>
+<style>
+body{
+    background-image:url("/static/South_Asia_Map_Background.jpg");
+    background-attachment:fixed;
+    background-repeat:no-repeat;
+    background-position:center;
+    background-size:cover;
+
+    }
+  h1{
+    font-family:"Tagesschrift";
+    font-weight: 400;
+  font-style: normal;
+  color:brown;
+
+  }
+  .btn{
+     background-color:#8B4513;
+  border: none;
+  color: white;
+  padding: 8px 8px;
+  font-size: 25px;
+  cursor: pointer;
+  }
+  .btn:hover {
+  background-color: RoyalBlue;
+}
+button{
+
+     background-color: #FFFFF0;
+  border:black solid 2px;
+  color: darkblue;
+  padding: 4px 4px;
+  text-align: left;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 4px;
+  cursor: pointer;
+
+}
+button:hover {
+  box-shadow: 0 12px 16px 0 rgba(0,0,0,0.24),0 17px 50px 0 rgba(0,0,0,0.19);
+}
+p{
+   font-family:"Tagesschrift";
+   font-size:25px;
+   color:#B22222;
+
+}
+div {
+    border:solid;
+    text-align:center;
+    width:600px;
+    height:600px;
+    margin-left:35%;
+
+
+}
+#stateSelect,#rak1{
+  margin:10px;
+}
+    </style>
+ <body>
+    <center><h1>Find The Number of Districts of a state in India<text align:center><h2></center>
+
+    <div>
+    <p>Select the state:</p><select id="stateSelect">
+      <option></option>
+      <option value="Andhra Pradesh">Andhra Pradesh</option>
+      <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+      <option value=Assam>Assam</option>
+       <option value=Bihar>Bihar</option>
+      <option value=Chattisgarh>Chattisgarh</option>
+      <option value=Goa>Goa</option>
+       <option value=Gujarat>Gujarat</option>
+      <option value=Haryana>Haryana</option>
+      <option value="Himachal Pradesh">Himachal Pradesh</option>
+       <option value=Jharkhand>Jharkhand</option>
+      <option value=Karnataka>Karnataka</option>
+      <option value=Kerala>Kerala</option>
+       <option value="Madhya Pradesh">Madhya Pradesh</option>
+      <option value=Maharashtra>Maharashtra</option>
+      <option value=Manipur>Manipur</option>
+       <option value=Meghalaya>Meghalaya</option>
+      <option value=Mizoram>Mizoram</option>
+      <option value=Nagaland>Nagaland</option>
+       <option value=Odisha>Odisha</option>
+      <option value=Punjab>Punjab</option>
+       <option value=Rajasthan>Rajasthan</option>
+      <option value=Sikkim>Sikkim</option>
+      <option value="Tamil Nadu">Tamil Nadu</option>
+       <option value=Telangana>Telangana</option>
+      <option value=Tripura>Tripura</option>
+      <option value="Uttar Pradesh">Uttar Pradesh</option>
+      <option value=Uttarakhand>Uttarakhand</option>
+      <option value="West Bengal">West Bengal</option>
+      </select>
+      <br>
+      <button onclick="showDistrictCount()" >Get District count</button>
+<p id="result"></p>
+<button onclick="a()" class="btn"><i class="fa-solid fa-language"></i></button>
+
+
+  <p>Select the union territory:</p>
+  <select id="rak1" >
+    <option></option>
+      <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
+       <option value="Chandigarh">Chandigarh</option>
+      <option value="Dadra and Nagar Haveli and Daman and Diu">Dadra and Nagar Haveli and Daman and Diu</option>
+      <option value=Delhi>Delhi</option>
+       <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+      <option value=Ladakh>Ladakh</option>
+      <option value=Lakshadweep>Lakshadweep</option>
+      <option value=Puducherry>Puducherry</option>
+  </select>
+<br>
+<button onclick="utcount()" >Get District count</button>
+<p id="res"></p></div>
+ </body>
+
+<script>
+  const stateDistricts = {
+  "Andhra Pradesh": 26,
+  "Arunachal Pradesh": 26,
+  "Assam": 33,
+  "Bihar": 38,
+  "Chattisgarh": 33,
+  "Goa": 2,
+  "Gujarat": 33,
+  "Haryana": 22,
+  "Himachal Pradesh": 12,
+  "Jharkhand": 24,
+  "Karnataka": 31,
+  "Kerala": 14,
+  "Madhya Pradesh": 55,
+  "Maharashtra": 36,
+  "Manipur": 16,
+  "Meghalaya": 12,
+  "Mizoram": 11,
+  "Nagaland": 12,
+  "Odisha": 30,
+  "Punjab": 23,
+  "Rajasthan": 50,
+  "Sikkim": 6,
+  "Tamil Nadu": 38,
+  "Telangana": 33,
+  "Tripura": 8,
+  "Uttar Pradesh": 75,
+  "Uttarakhand": 13,
+  "West Bengal": 23};
+
+  const ut={
+  "Andaman and Nicobar Islands":3,
+  "Chandigarh":1,
+  "Dadra and Nagar Haveli and Daman and Diu":3,
+  "Delhi":11,
+  "Jammu and Kashmir":20,
+  "Ladakh":2,
+  "Lakshadweep":1,
+  "Puducherry":4
+};
+function a(){
+  alert("Hindi is the most widely spoken language in Indian states, followed by Bengali and Marathi.");
+}
+
+ function showDistrictCount() {
+      const state = document.getElementById('stateSelect').value;
+      const result1 = document.getElementById('result');
+
+      if (state && stateDistricts[state] !== undefined) {
+        result1.innerText = `${state} has ${stateDistricts[state]} districts.`;
+      } else {
+        result1.innerText = "Please select a valid state.";
+      }}
+       function utcount() {
+      const stat = document.getElementById('rak1').value;
+      const result2 = document.getElementById('res');
+
+      if (stat && ut[stat] !== undefined) {
+        result2.innerText= `${stat} has ${ut[stat]} districts.`;
+      } else {
+        result2.innerText = "Please select a valid state.";
+      }}
+// Example usage:
+//const statename =document.getElementById(rak);
+//document.getElementById("statename").innerText=(Number of districts in ${stateName}: ${f(stateName)});
+</script>
+
+
+
+
+</body>

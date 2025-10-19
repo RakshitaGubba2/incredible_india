@@ -1,0 +1,92 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        h1{
+            font-family: "Libre Baskerville",sans-serif;
+            text-decoration:underline;
+        }
+        body {
+            font-family:"Exo 2", Arial, sans-serif;
+            background:linear-gradient(to right,#FFE4E1,#87CEFA
+);
+         background-repeat: no-repeat, repeat;
+        background-attachment:fixed;
+    }
+        }
+        #result {
+            font-weight:2px;
+            font-size: 1.2em;
+        }
+    #principal,#years,#interest{
+  background-color:#E0FFFF;
+  border:black solid;
+  color: darkblue;
+  padding: 5px 5px;
+  text-align: left;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 6px 6px;
+  cursor: pointer;
+}
+button{
+     background-color:#FFC0CB;
+  border:black solid;
+  color: darkblue;
+  padding: 4px 4px;
+  text-align: left;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 6px 6px;
+  cursor: pointer;
+
+}
+button:hover {
+  box-shadow: 0 12px 16px 0 rgba(0,0,0,0.24),0 17px 50px 0 rgba(0,0,0,0.19);
+}
+div {
+    border:solid;
+    text-align:center;
+    width:500px;
+    height:300px;
+    margin-left:35%;
+    
+    
+}
+
+    </style>
+</head>
+<body>
+   <center> <h1>Loan Calculator<text align:center></h1></center>
+   <div><label for="principal">Loan Amount:</label>
+    <input type="number" id="principal" placeholder="Principal">
+    <br>
+    <label for="interest">Annual Interest Rate (%):</label>
+    <input type="number" id="interest" placeholder="Interest Rate">
+    <br>
+    <label for="years">Loan Term (Years):</label>
+    <input type="number" id="years" placeholder="Years">
+    <br><br>
+    <button onclick="calculateLoan()">Calculate</button>
+    <p>Montly EMI amount:<span id="res"></span></p>
+    <p>Total interest amount:<span id="result"></span></p>
+</div>
+    <script>
+        function calculateLoan() {
+            const principal = parseFloat(document.getElementById('principal').value);
+            const interest = parseFloat(document.getElementById('interest').value)/100/12;
+            const years = parseFloat(document.getElementById('years').value)*12;
+            const res= principal * interest * (1 + interest) ** years / ((1 + interest) ** years - 1);
+            document.getElementById('res').innerText = res.toFixed(2);
+            
+            const ti =res*years;
+            const result=ti-principal;
+            document.getElementById('result').innerText =result.toFixed(2);
+        }
+    </script>
+</body>
+</html>

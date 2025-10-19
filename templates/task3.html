@@ -1,0 +1,68 @@
+ <style>
+    body{
+  background-image: url('/static/bg1.jpg');
+  background-repeat: no-repeat, repeat;
+  background-attachment:fixed;
+  background-size:cover;
+.rak{
+      background-color: gold;
+    font-style: italic;
+    font-family:'Gill Sans',  'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+
+    font-size:40px
+
+}
+a:link {
+  color: white;
+  background-color: transparent;
+  text-decoration: none;
+}
+
+a:visited {
+  color: pink;
+  background-color: transparent;
+  text-decoration: none;
+}
+
+a:hover {
+  color: red;
+  background-color: transparent;
+  text-decoration: underline;
+}
+
+a:active {
+  color: yellow;
+  background-color: transparent;
+  text-decoration: underline;
+}
+.lazy-background {
+  background-image: none;
+}
+.lazy-background.loaded {
+  background-image:url("./bg1.jpg");
+}
+
+
+p span{
+    background-color:#FFF0F5;
+
+    font-style:italic;
+    font-family:'Gill Sans',  'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size:20px;
+}
+}</style>
+
+<body>
+<title>Task3-Main Page</title>
+<center class=rak>Task3-Main Page<text align=center></center>
+
+    <p><span>Attendence Calculation</span></p><a href="task3a">Task3A</a>
+    <p><span>Loan Calculation</p></span><a href="task3b">Task3B</a>
+    <p><span>Find The Number of Districts of a state in India</span></p><a href="task3c">Task3C</a>
+    <p><span>Rock Paper scissors game <span></p><a href="task3d">Task3D</a>
+</body>
+<script>
+  window.addEventListener('load', () => {
+  document.querySelector('.lazy-background').classList.add('loaded');
+});
+</script>

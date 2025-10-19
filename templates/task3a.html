@@ -1,0 +1,46 @@
+ <style>
+    body{
+         background:linear-gradient(to right,#FFFFE0,Lavender);
+         background-repeat: no-repeat, repeat;
+        background-attachment:fixed;
+    }
+    h1 span{
+        font-family:"Tagesschrift","consolas",sans-serif;
+        background-color:lavender;
+
+    }
+    p{
+        font-style:italic;
+          font-family: "Comic Relief", sans-serif;
+
+    }
+    button{
+       background-color:lavender;
+       font-size:15px;
+    }
+
+
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Tagesschrift&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap" rel="stylesheet">
+
+
+<body>
+<h1><span>ATTENDENCE CALCULATOR</span></h1>
+<p>Enter Total of classes:</p><input type=number id=a>
+<p>Enter the required attendence percentage:</p><input type=number id=b><br><br>
+<button onclick=c()><b>Calculate</b></button>
+<p>Number of classes need to attend:<span id=res></span></p>
+
+<script>
+function c(){
+    var a=parseInt(document.getElementById('a').value);
+    var b=parseInt(document.getElementById('b').value);
+    var res=(a*b)/100;
+    document.getElementById('res').innerText=res;
+
+}
+
+
+    </script>
+    </body>

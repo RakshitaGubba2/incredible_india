@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Destinations - Explore India</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { primary: "#4F46E5", secondary: "#FB923C" },
+            borderRadius: {
+              none: "0px",
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "12px",
+              lg: "16px",
+              xl: "20px",
+              "2xl": "24px",
+              "3xl": "32px",
+              full: "9999px",
+              button: "8px",
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"
+    />
+    <style>
+      :where([class^="ri-"])::before { content: "\f3c2"; }
+      body {
+          font-family: 'Poppins', sans-serif;
+      }
+      .scrollbar-hide::-webkit-scrollbar {
+          display: none;
+      }
+      .scrollbar-hide {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+      }
+      input[type="number"]::-webkit-inner-spin-button,
+      input[type="number"]::-webkit-outer-spin-button {
+          -webkit-appearance: none;
+          margin: 0;
+      }
+      .custom-checkbox {
+          position: relative;
+          display: inline-block;
+          width: 20px;
+          height: 20px;
+          border-radius: 4px;
+          border: 2px solid #d1d5db;
+          background-color: white;
+          cursor: pointer;
+          transition: all 0.2s ease;
+      }
+      .custom-checkbox.checked {
+          background-color: #4F46E5;
+          border-color: #4F46E5;
+      }
+      .custom-checkbox.checked::after {
+          content: '';
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%) rotate(45deg);
+          width: 5px;
+          height: 10px;
+          border-bottom: 2px solid white;
+          border-right: 2px solid white;
+      }
+      .custom-switch {
+          position: relative;
+          display: inline-block;
+          width: 48px;
+          height: 24px;
+      }
+      .custom-switch-input {
+          opacity: 0;
+          width: 0;
+          height: 0;
+      }
+      .custom-switch-slider {
+          position: absolute;
+          cursor: pointer;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background-color: #e5e7eb;
+          transition: .4s;
+          border-radius: 34px;
+      }
+      .custom-switch-slider:before {
+          position: absolute;
+          content: "";
+          height: 18px;
+          width: 18px;
+          left: 3px;
+          bottom: 3px;
+          background-color: white;
+          transition: .4s;
+          border-radius: 50%;
+      }
+      .custom-switch-input:checked + .custom-switch-slider {
+          background-color: #4F46E5;
+      }
+      .custom-switch-input:checked + .custom-switch-slider:before {
+          transform: translateX(24px);
+      }
+      .destination-card:hover .destination-overlay {
+          opacity: 1;
+      }
+      .filter-chip.active {
+          background-color: #4F46E5;
+          color: white;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+      <div
+        class="container mx-auto px-4 py-4 flex items-center justify-between"
+      >
+        <div class="flex items-center space-x-2">
+          <div class="w-10 h-10 flex items-center justify-center text-primary">
+            <i class="ri-map-pin-line ri-2x"></i>
+          </div>
+          <h1 class="text-2xl font-['Pacifico'] text-primary">
+            Incredible India
+          </h1>
+        </div>
+
+        <nav class="hidden md:flex items-center space-x-8">
+          <a href="#" class="text-gray-800 hover:text-primary font-medium"
+            >Home</a
+          >
+          <a
+            href="#"
+            class="text-primary font-medium border-b-2 border-primary pb-1"
+            >Destinations</a
+          >
+          <a href="#" class="text-gray-800 hover:text-primary font-medium"
+            >Experiences</a
+          >
+          <a href="#" class="text-gray-800 hover:text-primary font-medium"
+            >Travel Guide</a
+          >
+          <a href="#" class="text-gray-800 hover:text-primary font-medium"
+            >About</a
+          >
+        </nav>
+
+        <div class="flex items-center space-x-4">
+          <div
+            class="relative w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-700 cursor-pointer hover:bg-gray-200"
+          >
+            <i class="ri-heart-line ri-lg"></i>
+            <span
+              class="absolute -top-1 -right-1 w-5 h-5 flex items-center justify-center rounded-full bg-primary text-white text-xs"
+              >3</span
+            >
+          </div>
+          <div
+            class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-700 cursor-pointer hover:bg-gray-200"
+          >
+            <i class="ri-user-line ri-lg"></i>
+          </div>
+          <button
+            class="md:hidden w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-700"
+          >
+            <i class="ri-menu-line ri-lg"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="bg-white border-b">
+      <div class="container mx-auto px-4 py-2">
+        <div class="flex items-center text-sm text-gray-500">
+          <a href="#" class="hover:text-primary">Home</a>
+          <span class="mx-2">/</span>
+          <span class="text-gray-700 font-medium">Destinations</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section
+      class="relative overflow-hidden"
+      style="background-image: url('https://readdy.ai/api/search-image?query=Beautiful%2520panoramic%2520view%2520of%2520India%2520showing%2520diverse%2520landscapes%2520with%2520mountains%252C%2520beaches%252C%2520temples%252C%2520and%2520cultural%2520elements%2520from%2520different%2520regions%2520of%2520India%252C%2520professional%2520photography%2520with%2520high%2520resolution%252C%2520cinematic%2520lighting%252C%2520wide%2520angle%2520lens&width=1920&height=600&seq=20&orientation=landscape'); background-size: cover; background-position: center;"
+    >
+      <div
+        class="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-transparent"
+      ></div>
+      <div class="container mx-auto px-4 py-16 relative">
+        <div class="max-w-2xl">
+          <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+            Explore India's Destinations
+          </h1>
+          <p class="text-lg text-gray-700 mb-8">
+            Discover the diversity of India through its 28 states and 8 union
+            territories, each offering unique experiences, cultures, and
+            landscapes.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 mb-6">
+            <div class="relative flex-1">
+              <div
+                class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"
+              >
+                <i class="ri-search-line text-gray-400"></i>
+              </div>
+              <input
+                type="text"
+                id="destination-search"
+                class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-button focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+                placeholder="Search destinations, cities, attractions..."
+              />
+            </div>
+            <button
+              class="px-6 py-3 bg-primary text-white font-medium rounded-button hover:bg-primary/90 transition-colors !rounded-button whitespace-nowrap"
+            >
+              Search
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-12">
+      <div class="container mx-auto px-4">
+        <div class="flex flex-col lg:flex-row gap-8">
+          <!-- Sidebar Filters -->
+          <div class="lg:w-1/4">
+            <div class="bg-white rounded-xl shadow-sm p-6 sticky top-24">
+              <div class="flex justify-between items-center mb-6">
+                <h3 class="text-lg font-bold text-gray-900">Filters</h3>
+                <button class="text-primary text-sm hover:underline">
+                  Reset All
+                </button>
+              </div>
+
+              <!-- Region Filter -->
+              <div class="mb-6 border-b border-gray-100 pb-6">
+                <h4 class="font-medium text-gray-900 mb-3">Region</h4>
+                <div class="space-y-2">
+                  <div class="flex items-center">
+                    <div
+                      class="custom-checkbox checked"
+                      id="region-north"
+                    ></div>
+                    <label for="region-north" class="ml-2 text-gray-700"
+                      >North India</label
+                    >
+                  </div>
+                  <div class="flex items-center">
+                    <div class="custom-checkbox" id="region-south"></div>
+                    <label for="region-south" class="ml-2 text-gray-700"
+                      >South India</label
+                    >
+                  </div>
+                  <div class="flex items-center">
+                    <div class="custom-checkbox" id="region-east"></div>
+                    <label for="region-east" class="ml-2 text-gray-700"
+                      >East India</label
+                    >
+                  </div>
+                  <div class="flex items-center">
+                    <div class="custom-checkbox" id="region-west"></div>
+                    <label for="region-west" class="ml-2 text-gray-700"
+                      >West India</label
+                    >
+                  </div>
+                  <div class="flex items-center">
+                    <div class="custom-checkbox" id="region-central"></div>
+                    <label for="region-central" class="ml-2 text-gray-700"
+                      >Central India</label
+                    >
+                  </div>
+                  <div class="flex items-center">
+                    <div class="custom-checkbox" id="region-northeast"></div>
+                    <label for="region-northeast" class="ml-2 text-gray-700"
+                      >North East India</label
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Experience Type Filter -->
+              <div class="mb-6 border-b border-gray-100 pb-6">
+                <h4 class="font-medium text-gray-900 mb-3">Experience Type</h4>
+                <div class="space-y-2">
+                  <div class="flex items-center">
+                    <div class="custom-checkbox" id="exp-beaches"></div>
+                    <label for="exp-beaches" class="ml-2 text-gray-700"
+                      >Beaches</label
+                    >
+                  </div>
+                  <div class="flex items-center">
+                    <div
+                      class="custom-checkbox checked"
+                      id="exp-mountains"
+                    ></div>
+                    <label for="exp-mountains" class="ml-2 text-gray-700"
+                      >Mountains</label
+                    >
+                  </div>
+                  <div class="flex items-center">
+                    <div
+                      class="custom-checkbox checked"
+                      id="exp-heritage"
+                    ></div>
+                    <label for="exp-heritage" class="ml-2 text-gray-700"
+                      >Heritage & Culture</label
+                    >
+                  </div>
+                  <div class="flex items-center">
+                    <div class="custom-checkbox" id="exp-wildlife"></div>
+                    <label for="exp-wildlife" class="ml-2 text-gray-700"
+                      >Wildlife</label
+                    >
+                  </div>
+                  <div class="flex items-center">
+                    <div class="custom-checkbox" id="exp-pilgrimage"></div>
+                    <label for="exp-pilgrimage" class="ml-2 text-gray-700"
+                      >Pilgrimage</label
+                    >
+                  </div>
+                  <div class="flex items-center">
+                    <div class="custom-checkbox" id="exp-adventure"></div>
+                    <label for="exp-adventure" class="ml-2 text-gray-700"
+                      >Adventure</label
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Best Time to Visit -->
+              <div class="mb-6 border-b border-gray-100 pb-6">
+                <h4 class="font-medium text-gray-900 mb-3">
+                  Best Time to Visit
+                </h4>
+                <div class="space-y-2">
+                  <div class="flex items-center">
+                    <div class="custom-checkbox" id="season-winter"></div>
+                    <label for="season-winter" class="ml-2 text-gray-700"
+                      >Winter (Nov-Feb)</label
+                    >
+                  </div>
+                  <div class="flex items-center">
+                    <div class="custom-checkbox" id="season-summer"></div>
+                    <label for="season-summer" class="ml-2 text-gray-700"
+                      >Summer (Mar-Jun)</label
+                    >
+                  </div>
+                  <div class="flex items-center">
+                    <div class="custom-checkbox" id="season-monsoon"></div>
+                    <label for="season-monsoon" class="ml-2 text-gray-700"
+                      >Monsoon (Jul-Sep)</label
+                    >
+                  </div>
+                  <div class="flex items-center">
+                    <div
+                      class="custom-checkbox checked"
+                      id="season-autumn"
+                    ></div>
+                    <label for="season-autumn" class="ml-2 text-gray-700"
+                      >Autumn (Oct-Nov)</label
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Budget Range -->
+              <div class="mb-6 border-b border-gray-100 pb-6">
+                <h4 class="font-medium text-gray-900 mb-3">
+                  Budget Range (per day)
+                </h4>
+                <div class="space-y-4">
+                  <div class="flex items-center justify-between">
+                    <span class="text-gray-700 text-sm">₹1,000</span>
+                    <span class="text-gray-700 text-sm">₹10,000+</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="1000"
+                    max="10000"
+                    value="5000"
+                    class="w-full h-2 bg-gray-200 rounded-full appearance-none cursor-pointer"
+                    id="budget-range"
+                  />
+                  <div class="text-center text-gray-700 font-medium">
+                    ₹5,000
+                  </div>
+                </div>
+              </div>
+
+              <!-- Duration -->
+              <div class="mb-6">
+                <h4 class="font-medium text-gray-900 mb-3">Ideal Duration</h4>
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm hover:bg-gray-200 cursor-pointer"
+                    >1-3 Days</span
+                  >
+                  <span
+                    class="px-3 py-1 bg-primary text-white rounded-full text-sm cursor-pointer"
+                    >4-7 Days</span
+                  >
+                  <span
+                    class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm hover:bg-gray-200 cursor-pointer"
+                    >8-14 Days</span
+                  >
+                  <span
+                    class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm hover:bg-gray-200 cursor-pointer"
+                    >15+ Days</span
+                  >
+                </div>
+              </div>
+
+              <button
+                class="w-full py-3 bg-primary text-white font-medium rounded-button hover:bg-primary/90 transition-colors !rounded-button whitespace-nowrap"
+              >
+                Apply Filters
+              </button>
+            </div>
+          </div>
+
+          <!-- Main Content -->
+          <div class="lg:w-3/4">
+            <!-- Quick Filters -->
+            <div class="bg-white rounded-xl shadow-sm p-4 mb-8">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-medium text-gray-900">Quick Filters</h3>
+                <div class="flex items-center text-sm">
+                  <span class="text-gray-500 mr-2">Sort by:</span>
+                  <div class="relative">
+                    <select
+                      class="appearance-none bg-transparent pr-8 pl-2 py-1 border-l border-gray-200 focus:outline-none text-gray-700"
+                    >
+                      <option>Popularity</option>
+                      <option>Rating</option>
+                      <option>Name (A-Z)</option>
+                      <option>Budget (Low to High)</option>
+                    </select>
+                    <div
+                      class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700"
+                    >
+                      <i class="ri-arrow-down-s-line"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="filter-chip active px-3 py-1 rounded-full text-sm cursor-pointer"
+                  >All</span
+                >
+                <span
+                  class="filter-chip px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm hover:bg-gray-200 cursor-pointer"
+                  >Beaches</span
+                >
+                <span
+                  class="filter-chip px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm hover:bg-gray-200 cursor-pointer"
+                  >Mountains</span
+                >
+                <span
+                  class="filter-chip px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm hover:bg-gray-200 cursor-pointer"
+                  >Heritage</span
+                >
+                <span
+                  class="filter-chip px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm hover:bg-gray-200 cursor-pointer"
+                  >Wildlife</span
+                >
+                <span
+                  class="filter-chip px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm hover:bg-gray-200 cursor-pointer"
+                  >Pilgrimage</span
+                >
+                <span
+                  class="filter-chip px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm hover:bg-gray-200 cursor-pointer"
+                  >Adventure</span
+                >
+                <span
+                  class="filter-chip px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm hover:bg-gray-200 cursor-pointer"
+                  >Hill Stations</span
+                >
+                <span
+                  class="filter-chip px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm hover:bg-gray-200 cursor-pointer"
+                  >Desert</span
+                >
+                <span
+                  class="filter-chip px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm hover:bg-gray-200 cursor-pointer"
+                  >Islands</span
+                >
+              </div>
+            </div>
+
+            <!-- Trending Destinations -->
+            <div class="mb-10">
+              <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-900">
+                  Trending Destinations
+                </h2>
+                <a
+                  href="#"
+                  class="text-primary hover:underline flex items-center"
+                >
+                  <span>View All</span>
+                  <i class="ri-arrow-right-line ml-1"></i>
+                </a>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Trending Destination 1 -->
+                <div
+                  class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow"
+                >
+                  <div class="relative h-48">
+                    <img
+                      src="https://readdy.ai/api/search-image?query=Kashmir%2520Valley%2520with%2520snow-capped%2520mountains%252C%2520lush%2520green%2520meadows%252C%2520Dal%2520Lake%2520with%2520houseboats%252C%2520beautiful%2520gardens%2520with%2520colorful%2520tulips%252C%2520professional%2520photography%2520with%2520natural%2520lighting%252C%2520high%2520resolution&width=600&height=400&seq=21&orientation=landscape"
+                      alt="Kashmir"
+                      class="w-full h-full object-cover object-top"
+                    />
+                    <div
+                      class="absolute top-4 left-4 px-2 py-1 bg-primary text-white text-xs rounded-full"
+                    >
+                      Trending
+                    </div>
+                    <button
+                      class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-white/80 text-gray-700 hover:bg-white hover:text-primary transition-colors"
+                    >
+                      <i class="ri-heart-line"></i>
+                    </button>
+                  </div>
+
+                  <div class="p-5">
+                    <div class="flex justify-between items-start mb-2">
+                      <h3 class="text-xl font-bold text-gray-900">Kashmir</h3>
+                      <div class="flex items-center text-amber-500">
+                        <i class="ri-star-fill text-sm"></i>
+                        <span class="ml-1 text-sm font-medium">4.9</span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center text-gray-500 text-sm mb-3">
+                      <i class="ri-map-pin-line mr-1"></i>
+                      <span>Jammu & Kashmir</span>
+                    </div>
+
+                    <p class="text-gray-600 text-sm mb-4">
+                      Experience the paradise on earth with stunning landscapes,
+                      serene lakes, and majestic mountains.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2 mb-4">
+                      <span
+                        class="px-2 py-1 bg-blue-50 text-blue-700 rounded-full text-xs"
+                        >Mountains</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-green-50 text-green-700 rounded-full text-xs"
+                        >Nature</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-purple-50 text-purple-700 rounded-full text-xs"
+                        >Adventure</span
+                      >
+                    </div>
+
+                    <a
+                      href="https://readdy.ai/home/5c3d0bb2-86a9-4bf9-885f-51daf9fb1a33/74ea0bb5-5456-4f48-906e-9bd5b13ee041"
+                      data-readdy="true"
+                      class="block w-full py-2 bg-primary text-white text-center font-medium rounded-button hover:bg-primary/90 transition-colors !rounded-button whitespace-nowrap"
+                    >
+                      Explore
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Trending Destination 2 -->
+                <div
+                  class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow"
+                >
+                  <div class="relative h-48">
+                    <img
+                      src="https://readdy.ai/api/search-image?query=Kerala%2520backwaters%2520with%2520traditional%2520houseboats%252C%2520palm%2520trees%252C%2520lush%2520green%2520vegetation%252C%2520calm%2520water%2520reflections%252C%2520sunset%2520lighting%252C%2520professional%2520photography%252C%2520high%2520resolution&width=600&height=400&seq=22&orientation=landscape"
+                      alt="Kerala"
+                      class="w-full h-full object-cover object-top"
+                    />
+                    <div
+                      class="absolute top-4 left-4 px-2 py-1 bg-primary text-white text-xs rounded-full"
+                    >
+                      Trending
+                    </div>
+                    <button
+                      class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-white/80 text-gray-700 hover:bg-white hover:text-primary transition-colors"
+                    >
+                      <i class="ri-heart-line"></i>
+                    </button>
+                  </div>
+
+                  <div class="p-5">
+                    <div class="flex justify-between items-start mb-2">
+                      <h3 class="text-xl font-bold text-gray-900">Kerala</h3>
+                      <div class="flex items-center text-amber-500">
+                        <i class="ri-star-fill text-sm"></i>
+                        <span class="ml-1 text-sm font-medium">4.8</span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center text-gray-500 text-sm mb-3">
+                      <i class="ri-map-pin-line mr-1"></i>
+                      <span>South India</span>
+                    </div>
+
+                    <p class="text-gray-600 text-sm mb-4">
+                      Discover God's Own Country with serene backwaters,
+                      pristine beaches, and lush green landscapes.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2 mb-4">
+                      <span
+                        class="px-2 py-1 bg-blue-50 text-blue-700 rounded-full text-xs"
+                        >Backwaters</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-yellow-50 text-yellow-700 rounded-full text-xs"
+                        >Beaches</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-green-50 text-green-700 rounded-full text-xs"
+                        >Nature</span
+                      >
+                    </div>
+
+                    <a
+                      href="https://readdy.ai/home/5c3d0bb2-86a9-4bf9-885f-51daf9fb1a33/74ea0bb5-5456-4f48-906e-9bd5b13ee041"
+                      data-readdy="true"
+                      class="block w-full py-2 bg-primary text-white text-center font-medium rounded-button hover:bg-primary/90 transition-colors !rounded-button whitespace-nowrap"
+                    >
+                      Explore
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Trending Destination 3 -->
+                <div
+                  class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow"
+                >
+                  <div class="relative h-48">
+                    <img
+                      src="https://readdy.ai/api/search-image?query=Rajasthan%2520desert%2520landscape%2520with%2520ancient%2520fort%2520on%2520hill%252C%2520camels%2520walking%2520in%2520sand%2520dunes%252C%2520traditional%2520architecture%252C%2520golden%2520sunset%2520light%252C%2520vibrant%2520colors%252C%2520professional%2520photography&width=600&height=400&seq=23&orientation=landscape"
+                      alt="Rajasthan"
+                      class="w-full h-full object-cover object-top"
+                    />
+                    <div
+                      class="absolute top-4 left-4 px-2 py-1 bg-primary text-white text-xs rounded-full"
+                    >
+                      Trending
+                    </div>
+                    <button
+                      class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-white/80 text-primary hover:bg-white transition-colors"
+                    >
+                      <i class="ri-heart-fill"></i>
+                    </button>
+                  </div>
+
+                  <div class="p-5">
+                    <div class="flex justify-between items-start mb-2">
+                      <h3 class="text-xl font-bold text-gray-900">Rajasthan</h3>
+                      <div class="flex items-center text-amber-500">
+                        <i class="ri-star-fill text-sm"></i>
+                        <span class="ml-1 text-sm font-medium">4.7</span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center text-gray-500 text-sm mb-3">
+                      <i class="ri-map-pin-line mr-1"></i>
+                      <span>North-West India</span>
+                    </div>
+
+                    <p class="text-gray-600 text-sm mb-4">
+                      Explore the Land of Kings with magnificent forts, palaces,
+                      vibrant culture, and desert landscapes.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2 mb-4">
+                      <span
+                        class="px-2 py-1 bg-amber-50 text-amber-700 rounded-full text-xs"
+                        >Heritage</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-orange-50 text-orange-700 rounded-full text-xs"
+                        >Desert</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-red-50 text-red-700 rounded-full text-xs"
+                        >Culture</span
+                      >
+                    </div>
+
+                    <a
+                      href="https://readdy.ai/home/5c3d0bb2-86a9-4bf9-885f-51daf9fb1a33/74ea0bb5-5456-4f48-906e-9bd5b13ee041"
+                      data-readdy="true"
+                      class="block w-full py-2 bg-primary text-white text-center font-medium rounded-button hover:bg-primary/90 transition-colors !rounded-button whitespace-nowrap"
+                    >
+                      Explore
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- North India -->
+            <div class="mb-10">
+              <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-900">North India</h2>
+                <a
+                  href="#"
+                  class="text-primary hover:underline flex items-center"
+                >
+                  <span>View All</span>
+                  <i class="ri-arrow-right-line ml-1"></i>
+                </a>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Destination 1 -->
+                <div
+                  class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow destination-card"
+                >
+                  <div class="relative h-48">
+                    <img
+                      src="https://readdy.ai/api/search-image?query=Himachal%2520Pradesh%2520with%2520snow-capped%2520mountains%252C%2520pine%2520forests%252C%2520flowing%2520rivers%252C%2520and%2520traditional%2520wooden%2520houses%252C%2520professional%2520photography%2520with%2520natural%2520lighting%252C%2520high%2520resolution&width=600&height=400&seq=24&orientation=landscape"
+                      alt="Himachal Pradesh"
+                      class="w-full h-full object-cover object-top"
+                    />
+                    <div
+                      class="destination-overlay absolute inset-0 bg-black/40 opacity-0 transition-opacity flex items-center justify-center"
+                    >
+                      <a
+                        href="https://readdy.ai/home/5c3d0bb2-86a9-4bf9-885f-51daf9fb1a33/74ea0bb5-5456-4f48-906e-9bd5b13ee041"
+                        data-readdy="true"
+                        class="px-4 py-2 bg-white text-primary font-medium rounded-button hover:bg-gray-100 transition-colors !rounded-button whitespace-nowrap"
+                      >
+                        View Details
+                      </a>
+                    </div>
+                    <button
+                      class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-white/80 text-gray-700 hover:bg-white hover:text-primary transition-colors"
+                    >
+                      <i class="ri-heart-line"></i>
+                    </button>
+                  </div>
+
+                  <div class="p-5">
+                    <div class="flex justify-between items-start mb-2">
+                      <h3 class="text-xl font-bold text-gray-900">
+                        Himachal Pradesh
+                      </h3>
+                      <div class="flex items-center text-amber-500">
+                        <i class="ri-star-fill text-sm"></i>
+                        <span class="ml-1 text-sm font-medium">4.7</span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center text-gray-500 text-sm mb-3">
+                      <i class="ri-map-pin-line mr-1"></i>
+                      <span>North India</span>
+                    </div>
+
+                    <p class="text-gray-600 text-sm mb-4">
+                      Known for its stunning landscapes, snow-capped mountains,
+                      and adventure activities.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2">
+                      <span
+                        class="px-2 py-1 bg-blue-50 text-blue-700 rounded-full text-xs"
+                        >Mountains</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-green-50 text-green-700 rounded-full text-xs"
+                        >Nature</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-purple-50 text-purple-700 rounded-full text-xs"
+                        >Adventure</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Destination 2 -->
+                <div
+                  class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow destination-card"
+                >
+                  <div class="relative h-48">
+                    <img
+                      src="https://readdy.ai/api/search-image?query=Uttarakhand%2520with%2520Himalayan%2520mountains%252C%2520sacred%2520rivers%252C%2520ancient%2520temples%252C%2520and%2520lush%2520valleys%252C%2520professional%2520photography%2520with%2520natural%2520lighting%252C%2520high%2520resolution&width=600&height=400&seq=25&orientation=landscape"
+                      alt="Uttarakhand"
+                      class="w-full h-full object-cover object-top"
+                    />
+                    <div
+                      class="destination-overlay absolute inset-0 bg-black/40 opacity-0 transition-opacity flex items-center justify-center"
+                    >
+                      <a
+                        href="https://readdy.ai/home/5c3d0bb2-86a9-4bf9-885f-51daf9fb1a33/74ea0bb5-5456-4f48-906e-9bd5b13ee041"
+                        data-readdy="true"
+                        class="px-4 py-2 bg-white text-primary font-medium rounded-button hover:bg-gray-100 transition-colors !rounded-button whitespace-nowrap"
+                      >
+                        View Details
+                      </a>
+                    </div>
+                    <button
+                      class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-white/80 text-gray-700 hover:bg-white hover:text-primary transition-colors"
+                    >
+                      <i class="ri-heart-line"></i>
+                    </button>
+                  </div>
+
+                  <div class="p-5">
+                    <div class="flex justify-between items-start mb-2">
+                      <h3 class="text-xl font-bold text-gray-900">
+                        Uttarakhand
+                      </h3>
+                      <div class="flex items-center text-amber-500">
+                        <i class="ri-star-fill text-sm"></i>
+                        <span class="ml-1 text-sm font-medium">4.8</span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center text-gray-500 text-sm mb-3">
+                      <i class="ri-map-pin-line mr-1"></i>
+                      <span>North India</span>
+                    </div>
+
+                    <p class="text-gray-600 text-sm mb-4">
+                      Discover the Land of Gods with sacred rivers, ancient
+                      temples, and Himalayan beauty.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2">
+                      <span
+                        class="px-2 py-1 bg-blue-50 text-blue-700 rounded-full text-xs"
+                        >Mountains</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-amber-50 text-amber-700 rounded-full text-xs"
+                        >Pilgrimage</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-purple-50 text-purple-700 rounded-full text-xs"
+                        >Adventure</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Destination 3 -->
+                <div
+                  class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow destination-card"
+                >
+                  <div class="relative h-48">
+                    <img
+                      src="https://readdy.ai/api/search-image?query=Punjab%2520with%2520golden%2520wheat%2520fields%252C%2520Golden%2520Temple%2520in%2520Amritsar%252C%2520traditional%2520Punjabi%2520culture%252C%2520colorful%2520festivals%252C%2520professional%2520photography%2520with%2520natural%2520lighting%252C%2520high%2520resolution&width=600&height=400&seq=26&orientation=landscape"
+                      alt="Punjab"
+                      class="w-full h-full object-cover object-top"
+                    />
+                    <div
+                      class="destination-overlay absolute inset-0 bg-black/40 opacity-0 transition-opacity flex items-center justify-center"
+                    >
+                      <a
+                        href="https://readdy.ai/home/5c3d0bb2-86a9-4bf9-885f-51daf9fb1a33/74ea0bb5-5456-4f48-906e-9bd5b13ee041"
+                        data-readdy="true"
+                        class="px-4 py-2 bg-white text-primary font-medium rounded-button hover:bg-gray-100 transition-colors !rounded-button whitespace-nowrap"
+                      >
+                        View Details
+                      </a>
+                    </div>
+                    <button
+                      class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-white/80 text-gray-700 hover:bg-white hover:text-primary transition-colors"
+                    >
+                      <i class="ri-heart-line"></i>
+                    </button>
+                  </div>
+
+                  <div class="p-5">
+                    <div class="flex justify-between items-start mb-2">
+                      <h3 class="text-xl font-bold text-gray-900">Punjab</h3>
+                      <div class="flex items-center text-amber-500">
+                        <i class="ri-star-fill text-sm"></i>
+                        <span class="ml-1 text-sm font-medium">4.6</span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center text-gray-500 text-sm mb-3">
+                      <i class="ri-map-pin-line mr-1"></i>
+                      <span>North India</span>
+                    </div>
+
+                    <p class="text-gray-600 text-sm mb-4">
+                      Experience the vibrant culture, delicious cuisine, and
+                      warm hospitality of Punjab.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2">
+                      <span
+                        class="px-2 py-1 bg-amber-50 text-amber-700 rounded-full text-xs"
+                        >Heritage</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-red-50 text-red-700 rounded-full text-xs"
+                        >Culture</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-green-50 text-green-700 rounded-full text-xs"
+                        >Food</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- South India -->
+            <div class="mb-10">
+              <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-900">South India</h2>
+                <a
+                  href="#"
+                  class="text-primary hover:underline flex items-center"
+                >
+                  <span>View All</span>
+                  <i class="ri-arrow-right-line ml-1"></i>
+                </a>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Destination 1 -->
+                <div
+                  class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow destination-card"
+                >
+                  <div class="relative h-48">
+                    <img
+                      src="https://readdy.ai/api/search-image?query=Tamil%2520Nadu%2520with%2520ancient%2520temples%2520with%2520intricate%2520carvings%252C%2520colorful%2520gopurams%252C%2520traditional%2520dance%2520forms%252C%2520coastal%2520beaches%252C%2520professional%2520photography%2520with%2520natural%2520lighting%252C%2520high%2520resolution&width=600&height=400&seq=27&orientation=landscape"
+                      alt="Tamil Nadu"
+                      class="w-full h-full object-cover object-top"
+                    />
+                    <div
+                      class="destination-overlay absolute inset-0 bg-black/40 opacity-0 transition-opacity flex items-center justify-center"
+                    >
+                      <a
+                        href="https://readdy.ai/home/5c3d0bb2-86a9-4bf9-885f-51daf9fb1a33/74ea0bb5-5456-4f48-906e-9bd5b13ee041"
+                        data-readdy="true"
+                        class="px-4 py-2 bg-white text-primary font-medium rounded-button hover:bg-gray-100 transition-colors !rounded-button whitespace-nowrap"
+                      >
+                        View Details
+                      </a>
+                    </div>
+                    <button
+                      class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-white/80 text-gray-700 hover:bg-white hover:text-primary transition-colors"
+                    >
+                      <i class="ri-heart-line"></i>
+                    </button>
+                  </div>
+
+                  <div class="p-5">
+                    <div class="flex justify-between items-start mb-2">
+                      <h3 class="text-xl font-bold text-gray-900">
+                        Tamil Nadu
+                      </h3>
+                      <div class="flex items-center text-amber-500">
+                        <i class="ri-star-fill text-sm"></i>
+                        <span class="ml-1 text-sm font-medium">4.7</span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center text-gray-500 text-sm mb-3">
+                      <i class="ri-map-pin-line mr-1"></i>
+                      <span>South India</span>
+                    </div>
+
+                    <p class="text-gray-600 text-sm mb-4">
+                      Explore ancient temples, rich cultural heritage, and
+                      beautiful hill stations.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2">
+                      <span
+                        class="px-2 py-1 bg-amber-50 text-amber-700 rounded-full text-xs"
+                        >Heritage</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-yellow-50 text-yellow-700 rounded-full text-xs"
+                        >Temples</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-blue-50 text-blue-700 rounded-full text-xs"
+                        >Beaches</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Destination 2 -->
+                <div
+                  class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow destination-card"
+                >
+                  <div class="relative h-48">
+                    <img
+                      src="https://readdy.ai/api/search-image?query=Karnataka%2520with%2520ancient%2520ruins%2520of%2520Hampi%252C%2520Mysore%2520Palace%252C%2520Bangalore%2520cityscape%252C%2520coffee%2520plantations%2520in%2520Coorg%252C%2520professional%2520photography%2520with%2520natural%2520lighting%252C%2520high%2520resolution&width=600&height=400&seq=28&orientation=landscape"
+                      alt="Karnataka"
+                      class="w-full h-full object-cover object-top"
+                    />
+                    <div
+                      class="destination-overlay absolute inset-0 bg-black/40 opacity-0 transition-opacity flex items-center justify-center"
+                    >
+                      <a
+                        href="https://readdy.ai/home/5c3d0bb2-86a9-4bf9-885f-51daf9fb1a33/74ea0bb5-5456-4f48-906e-9bd5b13ee041"
+                        data-readdy="true"
+                        class="px-4 py-2 bg-white text-primary font-medium rounded-button hover:bg-gray-100 transition-colors !rounded-button whitespace-nowrap"
+                      >
+                        View Details
+                      </a>
+                    </div>
+                    <button
+                      class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-white/80 text-gray-700 hover:bg-white hover:text-primary transition-colors"
+                    >
+                      <i class="ri-heart-line"></i>
+                    </button>
+                  </div>
+
+                  <div class="p-5">
+                    <div class="flex justify-between items-start mb-2">
+                      <h3 class="text-xl font-bold text-gray-900">Karnataka</h3>
+                      <div class="flex items-center text-amber-500">
+                        <i class="ri-star-fill text-sm"></i>
+                        <span class="ml-1 text-sm font-medium">4.6</span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center text-gray-500 text-sm mb-3">
+                      <i class="ri-map-pin-line mr-1"></i>
+                      <span>South India</span>
+                    </div>
+
+                    <p class="text-gray-600 text-sm mb-4">
+                      Discover ancient ruins, royal palaces, coffee plantations,
+                      and pristine beaches.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2">
+                      <span
+                        class="px-2 py-1 bg-amber-50 text-amber-700 rounded-full text-xs"
+                        >Heritage</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-green-50 text-green-700 rounded-full text-xs"
+                        >Nature</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-blue-50 text-blue-700 rounded-full text-xs"
+                        >Beaches</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Destination 3 -->
+                <div
+                  class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow destination-card"
+                >
+                  <div class="relative h-48">
+                    <img
+                      src="https://readdy.ai/api/search-image?query=Andhra%2520Pradesh%2520and%2520Telangana%2520with%2520ancient%2520temples%252C%2520Hyderabad%2520Charminar%252C%2520coastal%2520beaches%252C%2520traditional%2520cuisine%252C%2520professional%2520photography%2520with%2520natural%2520lighting%252C%2520high%2520resolution&width=600&height=400&seq=29&orientation=landscape"
+                      alt="Andhra Pradesh & Telangana"
+                      class="w-full h-full object-cover object-top"
+                    />
+                    <div
+                      class="destination-overlay absolute inset-0 bg-black/40 opacity-0 transition-opacity flex items-center justify-center"
+                    >
+                      <a
+                        href="https://readdy.ai/home/5c3d0bb2-86a9-4bf9-885f-51daf9fb1a33/74ea0bb5-5456-4f48-906e-9bd5b13ee041"
+                        data-readdy="true"
+                        class="px-4 py-2 bg-white text-primary font-medium rounded-button hover:bg-gray-100 transition-colors !rounded-button whitespace-nowrap"
+                      >
+                        View Details
+                      </a>
+                    </div>
+                    <button
+                      class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-white/80 text-gray-700 hover:bg-white hover:text-primary transition-colors"
+                    >
+                      <i class="ri-heart-line"></i>
+                    </button>
+                  </div>
+
+                  <div class="p-5">
+                    <div class="flex justify-between items-start mb-2">
+                      <h3 class="text-xl font-bold text-gray-900">
+                        Andhra & Telangana
+                      </h3>
+                      <div class="flex items-center text-amber-500">
+                        <i class="ri-star-fill text-sm"></i>
+                        <span class="ml-1 text-sm font-medium">4.5</span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center text-gray-500 text-sm mb-3">
+                      <i class="ri-map-pin-line mr-1"></i>
+                      <span>South India</span>
+                    </div>
+
+                    <p class="text-gray-600 text-sm mb-4">
+                      Experience rich history, delicious cuisine, and beautiful
+                      coastal regions.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2">
+                      <span
+                        class="px-2 py-1 bg-amber-50 text-amber-700 rounded-full text-xs"
+                        >Heritage</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-blue-50 text-blue-700 rounded-full text-xs"
+                        >Beaches</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-red-50 text-red-700 rounded-full text-xs"
+                        >Culture</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- West India -->
+            <div class="mb-10">
+              <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-900">West India</h2>
+                <a
+                  href="#"
+                  class="text-primary hover:underline flex items-center"
+                >
+                  <span>View All</span>
+                  <i class="ri-arrow-right-line ml-1"></i>
+                </a>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Destination 1 -->
+                <div
+                  class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow destination-card"
+                >
+                  <div class="relative h-48">
+                    <img
+                      src="https://readdy.ai/api/search-image?query=Goa%2520with%2520pristine%2520beaches%252C%2520Portuguese%2520architecture%252C%2520churches%252C%2520vibrant%2520nightlife%252C%2520water%2520sports%252C%2520professional%2520photography%2520with%2520natural%2520lighting%252C%2520high%2520resolution&width=600&height=400&seq=30&orientation=landscape"
+                      alt="Goa"
+                      class="w-full h-full object-cover object-top"
+                    />
+                    <div
+                      class="destination-overlay absolute inset-0 bg-black/40 opacity-0 transition-opacity flex items-center justify-center"
+                    >
+                      <a
+                        href="https://readdy.ai/home/5c3d0bb2-86a9-4bf9-885f-51daf9fb1a33/74ea0bb5-5456-4f48-906e-9bd5b13ee041"
+                        data-readdy="true"
+                        class="px-4 py-2 bg-white text-primary font-medium rounded-button hover:bg-gray-100 transition-colors !rounded-button whitespace-nowrap"
+                      >
+                        View Details
+                      </a>
+                    </div>
+                    <button
+                      class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-white/80 text-gray-700 hover:bg-white hover:text-primary transition-colors"
+                    >
+                      <i class="ri-heart-line"></i>
+                    </button>
+                  </div>
+
+                  <div class="p-5">
+                    <div class="flex justify-between items-start mb-2">
+                      <h3 class="text-xl font-bold text-gray-900">Goa</h3>
+                      <div class="flex items-center text-amber-500">
+                        <i class="ri-star-fill text-sm"></i>
+                        <span class="ml-1 text-sm font-medium">4.8</span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center text-gray-500 text-sm mb-3">
+                      <i class="ri-map-pin-line mr-1"></i>
+                      <span>West India</span>
+                    </div>
+
+                    <p class="text-gray-600 text-sm mb-4">
+                      Enjoy pristine beaches, vibrant nightlife, water sports,
+                      and Portuguese heritage.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2">
+                      <span
+                        class="px-2 py-1 bg-blue-50 text-blue-700 rounded-full text-xs"
+                        >Beaches</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-purple-50 text-purple-700 rounded-full text-xs"
+                        >Nightlife</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-amber-50 text-amber-700 rounded-full text-xs"
+                        >Heritage</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Destination 2 -->
+                <div
+                  class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow destination-card"
+                >
+                  <div class="relative h-48">
+                    <img
+                      src="https://readdy.ai/api/search-image?query=Gujarat%2520with%2520white%2520desert%2520of%2520Kutch%252C%2520ancient%2520stepwells%252C%2520colorful%2520traditional%2520clothing%252C%2520lions%2520of%2520Gir%2520forest%252C%2520professional%2520photography%2520with%2520natural%2520lighting%252C%2520high%2520resolution&width=600&height=400&seq=31&orientation=landscape"
+                      alt="Gujarat"
+                      class="w-full h-full object-cover object-top"
+                    />
+                    <div
+                      class="destination-overlay absolute inset-0 bg-black/40 opacity-0 transition-opacity flex items-center justify-center"
+                    >
+                      <a
+                        href="https://readdy.ai/home/5c3d0bb2-86a9-4bf9-885f-51daf9fb1a33/74ea0bb5-5456-4f48-906e-9bd5b13ee041"
+                        data-readdy="true"
+                        class="px-4 py-2 bg-white text-primary font-medium rounded-button hover:bg-gray-100 transition-colors !rounded-button whitespace-nowrap"
+                      >
+                        View Details
+                      </a>
+                    </div>
+                    <button
+                      class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-white/80 text-gray-700 hover:bg-white hover:text-primary transition-colors"
+                    >
+                      <i class="ri-heart-line"></i>
+                    </button>
+                  </div>
+
+                  <div class="p-5">
+                    <div class="flex justify-between items-start mb-2">
+                      <h3 class="text-xl font-bold text-gray-900">Gujarat</h3>
+                      <div class="flex items-center text-amber-500">
+                        <i class="ri-star-fill text-sm"></i>
+                        <span class="ml-1 text-sm font-medium">4.6</span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center text-gray-500 text-sm mb-3">
+                      <i class="ri-map-pin-line mr-1"></i>
+                      <span>West India</span>
+                    </div>
+
+                    <p class="text-gray-600 text-sm mb-4">
+                      Discover the white desert, ancient architecture, vibrant
+                      culture, and wildlife.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2">
+                      <span
+                        class="px-2 py-1 bg-orange-50 text-orange-700 rounded-full text-xs"
+                        >Desert</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-amber-50 text-amber-700 rounded-full text-xs"
+                        >Heritage</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-green-50 text-green-700 rounded-full text-xs"
+                        >Wildlife</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Destination 3 -->
+                <div
+                  class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow destination-card"
+                >
+                  <div class="relative h-48">
+                    <img
+                      src="https://readdy.ai/api/search-image?query=Maharashtra%2520with%2520Mumbai%2520skyline%252C%2520Ajanta%2520and%2520Ellora%2520caves%252C%2520beaches%2520of%2520Konkan%252C%2520forts%2520of%2520Western%2520Ghats%252C%2520professional%2520photography%2520with%2520natural%2520lighting%252C%2520high%2520resolution&width=600&height=400&seq=32&orientation=landscape"
+                      alt="Maharashtra"
+                      class="w-full h-full object-cover object-top"
+                    />
+                    <div
+                      class="destination-overlay absolute inset-0 bg-black/40 opacity-0 transition-opacity flex items-center justify-center"
+                    >
+                      <a
+                        href="https://readdy.ai/home/5c3d0bb2-86a9-4bf9-885f-51daf9fb1a33/74ea0bb5-5456-4f48-906e-9bd5b13ee041"
+                        data-readdy="true"
+                        class="px-4 py-2 bg-white text-primary font-medium rounded-button hover:bg-gray-100 transition-colors !rounded-button whitespace-nowrap"
+                      >
+                        View Details
+                      </a>
+                    </div>
+                    <button
+                      class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-white/80 text-primary hover:bg-white transition-colors"
+                    >
+                      <i class="ri-heart-fill"></i>
+                    </button>
+                  </div>
+
+                  <div class="p-5">
+                    <div class="flex justify-between items-start mb-2">
+                      <h3 class="text-xl font-bold text-gray-900">
+                        Maharashtra
+                      </h3>
+                      <div class="flex items-center text-amber-500">
+                        <i class="ri-star-fill text-sm"></i>
+                        <span class="ml-1 text-sm font-medium">4.7</span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center text-gray-500 text-sm mb-3">
+                      <i class="ri-map-pin-line mr-1"></i>
+                      <span>West India</span>
+                    </div>
+
+                    <p class="text-gray-600 text-sm mb-4">
+                      Experience bustling cities, ancient caves, beautiful
+                      beaches, and historic forts.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2">
+                      <span
+                        class="px-2 py-1 bg-amber-50 text-amber-700 rounded-full text-xs"
+                        >Heritage</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-blue-50 text-blue-700 rounded-full text-xs"
+                        >Beaches</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-purple-50 text-purple-700 rounded-full text-xs"
+                        >Urban</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- East India -->
+            <div class="mb-10">
+              <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-900">East India</h2>
+                <a
+                  href="#"
+                  class="text-primary hover:underline flex items-center"
+                >
+                  <span>View All</span>
+                  <i class="ri-arrow-right-line ml-1"></i>
+                </a>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Destination 1 -->
+                <div
+                  class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow destination-card"
+                >
+                  <div class="relative h-48">
+                    <img
+                      src="https://readdy.ai/api/search-image?query=West%2520Bengal%2520with%2520Kolkata%2520colonial%2520architecture%252C%2520Sundarbans%2520mangrove%2520forests%252C%2520Darjeeling%2520tea%2520gardens%252C%2520traditional%2520Bengali%2520culture%252C%2520professional%2520photography%2520with%2520natural%2520lighting%252C%2520high%2520resolution&width=600&height=400&seq=33&orientation=landscape"
+                      alt="West Bengal"
+                      class="w-full h-full object-cover object-top"
+                    />
+                    <div
+                      class="destination-overlay absolute inset-0 bg-black/40 opacity-0 transition-opacity flex items-center justify-center"
+                    >
+                      <a
+                        href="https://readdy.ai/home/5c3d0bb2-86a9-4bf9-885f-51daf9fb1a33/74ea0bb5-5456-4f48-906e-9bd5b13ee041"
+                        data-readdy="true"
+                        class="px-4 py-2 bg-white text-primary font-medium rounded-button hover:bg-gray-100 transition-colors !rounded-button whitespace-nowrap"
+                      >
+                        View Details
+                      </a>
+                    </div>
+                    <button
+                      class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-white/80 text-gray-700 hover:bg-white hover:text-primary transition-colors"
+                    >
+                      <i class="ri-heart-line"></i>
+                    </button>
+                  </div>
+
+                  <div class="p-5">
+                    <div class="flex justify-between items-start mb-2">
+                      <h3 class="text-xl font-bold text-gray-900">
+                        West Bengal
+                      </h3>
+                      <div class="flex items-center text-amber-500">
+                        <i class="ri-star-fill text-sm"></i>
+                        <span class="ml-1 text-sm font-medium">4.7</span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center text-gray-500 text-sm mb-3">
+                      <i class="ri-map-pin-line mr-1"></i>
+                      <span>East India</span>
+                    </div>
+
+                    <p class="text-gray-600 text-sm mb-4">
+                      Discover colonial heritage, tea gardens, mangrove forests,
+                      and vibrant culture.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2">
+                      <span
+                        class="px-2 py-1 bg-amber-50 text-amber-700 rounded-full text-xs"
+                        >Heritage</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-green-50 text-green-700 rounded-full text-xs"
+                        >Nature</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-red-50 text-red-700 rounded-full text-xs"
+                        >Culture</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Destination 2 -->
+                <div
+                  class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow destination-card"
+                >
+                  <div class="relative h-48">
+                    <img
+                      src="https://readdy.ai/api/search-image?query=Odisha%2520with%2520ancient%2520temples%2520of%2520Bhubaneswar%252C%2520Sun%2520Temple%2520Konark%252C%2520Puri%2520beach%252C%2520tribal%2520culture%252C%2520professional%2520photography%2520with%2520natural%2520lighting%252C%2520high%2520resolution&width=600&height=400&seq=34&orientation=landscape"
+                      alt="Odisha"
+                      class="w-full h-full object-cover object-top"
+                    />
+                    <div
+                      class="destination-overlay absolute inset-0 bg-black/40 opacity-0 transition-opacity flex items-center justify-center"
+                    >
+                      <a
+                        href="https://readdy.ai/home/5c3d0bb2-86a9-4bf9-885f-51daf9fb1a33/74ea0bb5-5456-4f48-906e-9bd5b13ee041"
+                        data-readdy="true"
+                        class="px-4 py-2 bg-white text-primary font-medium rounded-button hover:bg-gray-100 transition-colors !rounded-button whitespace-nowrap"
+                      >
+                        View Details
+                      </a>
+                    </div>
+                    <button
+                      class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-white/80 text-gray-700 hover:bg-white hover:text-primary transition-colors"
+                    >
+                      <i class="ri-heart-line"></i>
+                    </button>
+                  </div>
+
+                  <div class="p-5">
+                    <div class="flex justify-between items-start mb-2">
+                      <h3 class="text-xl font-bold text-gray-900">Odisha</h3>
+                      <div class="flex items-center text-amber-500">
+                        <i class="ri-star-fill text-sm"></i>
+                        <span class="ml-1 text-sm font-medium">4.6</span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center text-gray-500 text-sm mb-3">
+                      <i class="ri-map-pin-line mr-1"></i>
+                      <span>East India</span>
+                    </div>
+
+                    <p class="text-gray-600 text-sm mb-4">
+                      Experience ancient temples, pristine beaches, tribal
+                      culture, and natural beauty.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2">
+                      <span
+                        class="px-2 py-1 bg-amber-50 text-amber-700 rounded-full text-xs"
+                        >Heritage</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-blue-50 text-blue-700 rounded-full text-xs"
+                        >Beaches</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-red-50 text-red-700 rounded-full text-xs"
+                        >Culture</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Destination 3 -->
+                <div
+                  class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow destination-card"
+                >
+                  <div class="relative h-48">
+                    <img
+                      src="https://readdy.ai/api/search-image?query=Bihar%2520and%2520Jharkhand%2520with%2520ancient%2520Buddhist%2520sites%2520of%2520Bodh%2520Gaya%252C%2520Nalanda%2520ruins%252C%2520tribal%2520villages%252C%2520waterfalls%252C%2520professional%2520photography%2520with%2520natural%2520lighting%252C%2520high%2520resolution&width=600&height=400&seq=35&orientation=landscape"
+                      alt="Bihar & Jharkhand"
+                      class="w-full h-full object-cover object-top"
+                    />
+                    <div
+                      class="destination-overlay absolute inset-0 bg-black/40 opacity-0 transition-opacity flex items-center justify-center"
+                    >
+                      <a
+                        href="https://readdy.ai/home/5c3d0bb2-86a9-4bf9-885f-51daf9fb1a33/74ea0bb5-5456-4f48-906e-9bd5b13ee041"
+                        data-readdy="true"
+                        class="px-4 py-2 bg-white text-primary font-medium rounded-button hover:bg-gray-100 transition-colors !rounded-button whitespace-nowrap"
+                      >
+                        View Details
+                      </a>
+                    </div>
+                    <button
+                      class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-white/80 text-gray-700 hover:bg-white hover:text-primary transition-colors"
+                    >
+                      <i class="ri-heart-line"></i>
+                    </button>
+                  </div>
+
+                  <div class="p-5">
+                    <div class="flex justify-between items-start mb-2">
+                      <h3 class="text-xl font-bold text-gray-900">
+                        Bihar & Jharkhand
+                      </h3>
+                      <div class="flex items-center text-amber-500">
+                        <i class="ri-star-fill text-sm"></i>
+                        <span class="ml-1 text-sm font-medium">4.4</span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center text-gray-500 text-sm mb-3">
+                      <i class="ri-map-pin-line mr-1"></i>
+                      <span>East India</span>
+                    </div>
+
+                    <p class="text-gray-600 text-sm mb-4">
+                      Explore ancient Buddhist sites, tribal culture,
+                      waterfalls, and natural beauty.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2">
+                      <span
+                        class="px-2 py-1 bg-amber-50 text-amber-700 rounded-full text-xs"
+                        >Heritage</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-amber-50 text-amber-700 rounded-full text-xs"
+                        >Pilgrimage</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-green-50 text-green-700 rounded-full text-xs"
+                        >Nature</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Northeast India -->
+            <div>
+              <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-900">
+                  Northeast India
+                </h2>
+                <a
+                  href="#"
+                  class="text-primary hover:underline flex items-center"
+                >
+                  <span>View All</span>
+                  <i class="ri-arrow-right-line ml-1"></i>
+                </a>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Destination 1 -->
+                <div
+                  class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow destination-card"
+                >
+                  <div class="relative h-48">
+                    <img
+                      src="https://readdy.ai/api/search-image?query=Assam%2520with%2520tea%2520gardens%252C%2520Kaziranga%2520National%2520Park%2520with%2520rhinos%252C%2520Brahmaputra%2520river%252C%2520traditional%2520Bihu%2520dance%252C%2520professional%2520photography%2520with%2520natural%2520lighting%252C%2520high%2520resolution&width=600&height=400&seq=36&orientation=landscape"
+                      alt="Assam"
+                      class="w-full h-full object-cover object-top"
+                    />
+                    <div
+                      class="destination-overlay absolute inset-0 bg-black/40 opacity-0 transition-opacity flex items-center justify-center"
+                    >
+                      <a
+                        href="https://readdy.ai/home/5c3d0bb2-86a9-4bf9-885f-51daf9fb1a33/74ea0bb5-5456-4f48-906e-9bd5b13ee041"
+                        data-readdy="true"
+                        class="px-4 py-2 bg-white text-primary font-medium rounded-button hover:bg-gray-100 transition-colors !rounded-button whitespace-nowrap"
+                      >
+                        View Details
+                      </a>
+                    </div>
+                    <button
+                      class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-white/80 text-gray-700 hover:bg-white hover:text-primary transition-colors"
+                    >
+                      <i class="ri-heart-line"></i>
+                    </button>
+                  </div>
+
+                  <div class="p-5">
+                    <div class="flex justify-between items-start mb-2">
+                      <h3 class="text-xl font-bold text-gray-900">Assam</h3>
+                      <div class="flex items-center text-amber-500">
+                        <i class="ri-star-fill text-sm"></i>
+                        <span class="ml-1 text-sm font-medium">4.7</span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center text-gray-500 text-sm mb-3">
+                      <i class="ri-map-pin-line mr-1"></i>
+                      <span>Northeast India</span>
+                    </div>
+
+                    <p class="text-gray-600 text-sm mb-4">
+                      Discover tea gardens, wildlife, mighty Brahmaputra river,
+                      and vibrant culture.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2">
+                      <span
+                        class="px-2 py-1 bg-green-50 text-green-700 rounded-full text-xs"
+                        >Nature</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-green-50 text-green-700 rounded-full text-xs"
+                        >Wildlife</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-red-50 text-red-700 rounded-full text-xs"
+                        >Culture</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Destination 2 -->
+                <div
+                  class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow destination-card"
+                >
+                  <div class="relative h-48">
+                    <img
+                      src="https://readdy.ai/api/search-image?query=Meghalaya%2520with%2520living%2520root%2520bridges%252C%2520Cherrapunji%2520waterfalls%252C%2520Shillong%2520landscape%252C%2520Khasi%2520tribal%2520culture%252C%2520professional%2520photography%2520with%2520natural%2520lighting%252C%2520high%2520resolution&width=600&height=400&seq=37&orientation=landscape"
+                      alt="Meghalaya"
+                      class="w-full h-full object-cover object-top"
+                    />
+                    <div
+                      class="destination-overlay absolute inset-0 bg-black/40 opacity-0 transition-opacity flex items-center justify-center"
+                    >
+                      <a
+                        href="https://readdy.ai/home/5c3d0bb2-86a9-4bf9-885f-51daf9fb1a33/74ea0bb5-5456-4f48-906e-9bd5b13ee041"
+                        data-readdy="true"
+                        class="px-4 py-2 bg-white text-primary font-medium rounded-button hover:bg-gray-100 transition-colors !rounded-button whitespace-nowrap"
+                      >
+                        View Details
+                      </a>
+                    </div>
+                    <button
+                      class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-white/80 text-gray-700 hover:bg-white hover:text-primary transition-colors"
+                    >
+                      <i class="ri-heart-line"></i>
+                    </button>
+                  </div>
+
+                  <div class="p-5">
+                    <div class="flex justify-between items-start mb-2">
+                      <h3 class="text-xl font-bold text-gray-900">Meghalaya</h3>
+                      <div class="flex items-center text-amber-500">
+                        <i class="ri-star-fill text-sm"></i>
+                        <span class="ml-1 text-sm font-medium">4.8</span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center text-gray-500 text-sm mb-3">
+                      <i class="ri-map-pin-line mr-1"></i>
+                      <span>Northeast India</span>
+                    </div>
+
+                    <p class="text-gray-600 text-sm mb-4">
+                      Experience the abode of clouds with living root bridges,
+                      waterfalls, and caves.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2">
+                      <span
+                        class="px-2 py-1 bg-green-50 text-green-700 rounded-full text-xs"
+                        >Nature</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-purple-50 text-purple-700 rounded-full text-xs"
+                        >Adventure</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-red-50 text-red-700 rounded-full text-xs"
+                        >Culture</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Destination 3 -->
+                <div
+                  class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow destination-card"
+                >
+                  <div class="relative h-48">
+                    <img
+                      src="https://readdy.ai/api/search-image?query=Sikkim%2520and%2520Arunachal%2520Pradesh%2520with%2520snow-capped%2520Himalayan%2520mountains%252C%2520Buddhist%2520monasteries%252C%2520Tawang%2520landscape%252C%2520rhododendron%2520forests%252C%2520professional%2520photography%2520with%2520natural%2520lighting%252C%2520high%2520resolution&width=600&height=400&seq=38&orientation=landscape"
+                      alt="Sikkim & Arunachal Pradesh"
+                      class="w-full h-full object-cover object-top"
+                    />
+                    <div
+                      class="destination-overlay absolute inset-0 bg-black/40 opacity-0 transition-opacity flex items-center justify-center"
+                    >
+                      <a
+                        href="https://readdy.ai/home/5c3d0bb2-86a9-4bf9-885f-51daf9fb1a33/74ea0bb5-5456-4f48-906e-9bd5b13ee041"
+                        data-readdy="true"
+                        class="px-4 py-2 bg-white text-primary font-medium rounded-button hover:bg-gray-100 transition-colors !rounded-button whitespace-nowrap"
+                      >
+                        View Details
+                      </a>
+                    </div>
+                    <button
+                      class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-white/80 text-gray-700 hover:bg-white hover:text-primary transition-colors"
+                    >
+                      <i class="ri-heart-line"></i>
+                    </button>
+                  </div>
+
+                  <div class="p-5">
+                    <div class="flex justify-between items-start mb-2">
+                      <h3 class="text-xl font-bold text-gray-900">
+                        Sikkim & Arunachal
+                      </h3>
+                      <div class="flex items-center text-amber-500">
+                        <i class="ri-star-fill text-sm"></i>
+                        <span class="ml-1 text-sm font-medium">4.9</span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center text-gray-500 text-sm mb-3">
+                      <i class="ri-map-pin-line mr-1"></i>
+                      <span>Northeast India</span>
+                    </div>
+
+                    <p class="text-gray-600 text-sm mb-4">
+                      Explore Himalayan beauty, Buddhist monasteries, alpine
+                      lakes, and pristine valleys.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2">
+                      <span
+                        class="px-2 py-1 bg-blue-50 text-blue-700 rounded-full text-xs"
+                        >Mountains</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-amber-50 text-amber-700 rounded-full text-xs"
+                        >Pilgrimage</span
+                      >
+                      <span
+                        class="px-2 py-1 bg-purple-50 text-purple-700 rounded-full text-xs"
+                        >Adventure</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Load More Button -->
+            <div class="mt-10 text-center">
+              <button
+                class="px-6 py-3 bg-white text-primary border border-primary rounded-button hover:bg-primary/5 transition-colors !rounded-button whitespace-nowrap"
+              >
+                Load More Destinations
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-16 bg-primary/5">
+      <div class="container mx-auto px-4">
+        <div class="max-w-3xl mx-auto text-center">
+          <h2 class="text-3xl font-bold text-gray-900 mb-4">
+            Subscribe to Our Newsletter
+          </h2>
+          <p class="text-gray-600 mb-8">
+            Stay updated with the latest travel tips, destination guides, and
+            exclusive offers for exploring India.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4">
+            <input
+              type="email"
+              placeholder="Your email address"
+              class="flex-1 px-4 py-3 border border-gray-300 rounded-button focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+            />
+            <button
+              class="px-6 py-3 bg-primary text-white font-medium rounded-button hover:bg-primary/90 transition-colors !rounded-button whitespace-nowrap"
+            >
+              Subscribe
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8">
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+          <div>
+            <div class="flex items-center space-x-2 mb-6">
+              <div
+                class="w-10 h-10 flex items-center justify-center text-white"
+              >
+                <i class="ri-map-pin-line ri-2x"></i>
+              </div>
+              <h1 class="text-2xl font-['Pacifico'] text-white">
+                Incredible India
+              </h1>
+            </div>
+            <p class="text-gray-400 mb-6">
+              Discover the beauty, culture, and heritage of India. Explore
+              ancient temples, majestic mountains, serene beaches, and vibrant
+              cultures across the country.
+            </p>
+            <div class="flex space-x-4">
+              <a
+                href="#"
+                class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800 text-white hover:bg-primary transition-colors"
+              >
+                <i class="ri-facebook-fill"></i>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800 text-white hover:bg-primary transition-colors"
+              >
+                <i class="ri-twitter-x-fill"></i>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800 text-white hover:bg-primary transition-colors"
+              >
+                <i class="ri-instagram-fill"></i>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800 text-white hover:bg-primary transition-colors"
+              >
+                <i class="ri-youtube-fill"></i>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-semibold mb-6">Quick Links</h3>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Destinations</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Experiences</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Travel Guide</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >About Us</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-semibold mb-6">Popular Destinations</h3>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="https://readdy.ai/home/5c3d0bb2-86a9-4bf9-885f-51daf9fb1a33/74ea0bb5-5456-4f48-906e-9bd5b13ee041"
+                  data-readdy="true"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Rajasthan</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Kerala</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Goa</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Himachal Pradesh</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Uttarakhand</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Tamil Nadu</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-semibold mb-6">Contact Us</h3>
+            <ul class="space-y-3">
+              <li class="flex items-start">
+                <div
+                  class="w-5 h-5 flex items-center justify-center text-primary mt-1 mr-3"
+                >
+                  <i class="ri-map-pin-line"></i>
+                </div>
+                <span class="text-gray-400"
+                  >Ministry of Tourism, Transport Bhawan, New Delhi, India -
+                  110001</span
+                >
+              </li>
+              <li class="flex items-center">
+                <div
+                  class="w-5 h-5 flex items-center justify-center text-primary mr-3"
+                >
+                  <i class="ri-phone-line"></i>
+                </div>
+                <span class="text-gray-400">+91 1800 11 1363</span>
+              </li>
+              <li class="flex items-center">
+                <div
+                  class="w-5 h-5 flex items-center justify-center text-primary mr-3"
+                >
+                  <i class="ri-mail-line"></i>
+                </div>
+                <span class="text-gray-400">info@incredibleindia.org</span>
+              </li>
+            </ul>
+
+            <h3 class="text-lg font-semibold mt-8 mb-4">Payment Methods</h3>
+            <div class="flex space-x-4">
+              <div
+                class="w-10 h-10 flex items-center justify-center text-gray-400"
+              >
+                <i class="ri-visa-fill ri-lg"></i>
+              </div>
+              <div
+                class="w-10 h-10 flex items-center justify-center text-gray-400"
+              >
+                <i class="ri-mastercard-fill ri-lg"></i>
+              </div>
+              <div
+                class="w-10 h-10 flex items-center justify-center text-gray-400"
+              >
+                <i class="ri-paypal-fill ri-lg"></i>
+              </div>
+              <div
+                class="w-10 h-10 flex items-center justify-center text-gray-400"
+              >
+                <i class="ri-google-pay-fill ri-lg"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center"
+        >
+          <p class="text-gray-400 mb-4 md:mb-0">
+            © 2025 Incredible India. All rights reserved.
+          </p>
+          <div class="flex space-x-6">
+            <a href="#" class="text-gray-400 hover:text-white transition-colors"
+              >Privacy Policy</a
+            >
+            <a href="#" class="text-gray-400 hover:text-white transition-colors"
+              >Terms of Service</a
+            >
+            <a href="#" class="text-gray-400 hover:text-white transition-colors"
+              >Cookie Policy</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script id="checkbox-script">
+      document.addEventListener("DOMContentLoaded", function () {
+        // Custom Checkbox Functionality
+        const checkboxes = document.querySelectorAll(".custom-checkbox");
+
+        checkboxes.forEach((checkbox) => {
+          checkbox.addEventListener("click", function () {
+            this.classList.toggle("checked");
+          });
+        });
+      });
+    </script>
+
+    <script id="filter-script">
+      document.addEventListener("DOMContentLoaded", function () {
+        // Filter Chip Functionality
+        const filterChips = document.querySelectorAll(".filter-chip");
+
+        filterChips.forEach((chip) => {
+          chip.addEventListener("click", function () {
+            if (this.textContent.trim() === "All") {
+              filterChips.forEach((c) => {
+                if (c.textContent.trim() === "All") {
+                  c.classList.add("active");
+                  c.classList.remove("bg-gray-100", "text-gray-700");
+                  c.classList.add("bg-primary", "text-white");
+                } else {
+                  c.classList.remove("active");
+                  c.classList.remove("bg-primary", "text-white");
+                  c.classList.add("bg-gray-100", "text-gray-700");
+                }
+              });
+            } else {
+              const allChip = document.querySelector(".filter-chip:first-child");
+              allChip.classList.remove("active");
+              allChip.classList.remove("bg-primary", "text-white");
+              allChip.classList.add("bg-gray-100", "text-gray-700");
+
+              this.classList.toggle("active");
+              if (this.classList.contains("active")) {
+                this.classList.remove("bg-gray-100", "text-gray-700");
+                this.classList.add("bg-primary", "text-white");
+              } else {
+                this.classList.remove("bg-primary", "text-white");
+                this.classList.add("bg-gray-100", "text-gray-700");
+              }
+            }
+          });
+        });
+
+        // Budget Range Slider
+        const budgetRange = document.getElementById("budget-range");
+        if (budgetRange) {
+          budgetRange.addEventListener("input", function () {
+            const value = parseInt(this.value).toLocaleString("en-IN");
+            this.nextElementSibling.textContent = `₹${value}`;
+          });
+        }
+
+        // Search Functionality
+        const searchInput = document.getElementById("destination-search");
+        if (searchInput) {
+          searchInput.addEventListener("input", function () {
+            // Search functionality would be implemented here
+            console.log("Searching for:", this.value);
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
+
